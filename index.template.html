@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vancouver Vinyl Installation</title><meta name="description" content="Professional vinyl graphics installation in Vancouver: floor, window and vehicle wraps, aircraft and event graphics.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head><body>
+<header><div class="wrap"><a class="logo" href="index.html">Vancouver Vinyl<small>Installation</small></a>
+<nav><a href="index.html#work" aria-current="page">Work</a><a href="contact.html">Contact</a><a class="btn" href="contact.html">Get a quote</a></nav></div></header>
+<main>
+<section class="hero"><div class="wrap"><div><div class="eyebrow">Vancouver, BC</div>
+<h1>Precision vinyl, <em>flawlessly</em> installed.</h1>
+<p>Floor graphics, window graphics, vehicle and aircraft wraps, and large-format event installations across Vancouver and the Lower Mainland.</p>
+<div class="actions"><a class="btn" href="#work">View our work</a><a class="btn ghost" href="contact.html">Contact us</a></div></div>
+<figure><img src="Assets/event%20and%20convention%20signage/photo_2026-12-22_17-18-09_21679.jpg" alt="Floor graphics installed at the Vancouver Auto Show"></figure></div></section>
+<section class="band"><div class="wrap"><div class="section-head"><div class="eyebrow">What we do</div><h2>Services</h2></div>
+<div class="services">
+<div class="service"><span>01</span><h3>Floor graphics</h3><p>Durable, slip-rated graphics for trade shows, retail and events.</p></div>
+<div class="service"><span>02</span><h3>Window &amp; glass</h3><p>Storefront, building and event-entrance window films.</p></div>
+<div class="service"><span>03</span><h3>Vehicle &amp; aircraft wraps</h3><p>Clean, bubble-free wraps and livery for cars, fleets and helicopters.</p></div>
+<div class="service"><span>04</span><h3>Event installations</h3><p>On-site, on-schedule installation for auto shows and conventions.</p></div>
+</div></div></section>
+<section id="work"><div class="wrap"><div class="section-head"><div class="eyebrow">Portfolio</div><h2>Selected work</h2><p class="sub">Browse by category and select any photo to view it larger.</p></div>
+<!--FILTERS-->
+<div class="gallery">
+<!--GALLERY-->
+</div></div></section>
+<section class="cta"><div class="wrap"><h2>Have a project in mind?</h2><p>Tell us what you need and we'll get back to you with a quote.</p><a class="btn" href="contact.html">Request a quote</a></div></section></main>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer"><button class="x" aria-label="Close">×</button><button class="p" aria-label="Previous">‹</button><img alt=""><button class="n" aria-label="Next">›</button></div>
+<footer><div class="wrap"><span>© <script>document.write(new Date().getFullYear())</script> Vancouver Vinyl Installation</span><span><a href="mailto:info@vancouvervinyl.ca">info@vancouvervinyl.ca</a> &nbsp;·&nbsp; <a href="https://www.instagram.com/vancouver.vinyl/" target="_blank" rel="noopener">Instagram</a></span></div></footer>
+<script>
+const lb=document.getElementById('lb'),big=lb.querySelector('img'),all=[...document.querySelectorAll('.gallery button')];let list=[],i=0;
+const vis=()=>all.filter(b=>!b.hidden).map(b=>b.querySelector('img'));
+function show(n){i=(n+list.length)%list.length;const im=list[i],ar=im.parentElement.dataset.ar;big.src=im.src;big.alt=im.alt;big.style.cssText=ar?`aspect-ratio:${ar};object-fit:cover;width:min(100%,1100px);height:auto`:'';lb.classList.add('open')}
+all.forEach(b=>b.addEventListener('click',()=>{list=vis();show(list.indexOf(b.querySelector('img')))}));
+document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===c));all.forEach(b=>b.hidden=c.dataset.f!=='all'&&b.dataset.cat!==c.dataset.f)}));
+lb.querySelector('.x').onclick=()=>lb.classList.remove('open');
+lb.querySelector('.p').onclick=e=>{e.stopPropagation();show(i-1)};
+lb.querySelector('.n').onclick=e=>{e.stopPropagation();show(i+1)};
+lb.onclick=e=>{if(e.target===lb)lb.classList.remove('open')};
+addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')lb.classList.remove('open');if(e.key==='ArrowLeft')show(i-1);if(e.key==='ArrowRight')show(i+1)});
+</script></body></html>
