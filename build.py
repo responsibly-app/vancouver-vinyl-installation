@@ -11,14 +11,16 @@ EXTS = (".jpg", ".jpeg", ".png", ".webp", ".avif")
 
 # Optional: hide screenshot bars. Key = file name, value = visible aspect ratio (width/height).
 CROPS = {
-    "photo_2026-12-22_17-18-04_21669.jpg": "720/340",
-    "photo_2026-12-22_17-18-04_21676.jpg": "720/342",
+    "photo_2026-12-22_17-18-04_21669.jpg": "720/336",
+    "photo_2026-12-22_17-18-04_21676.jpg": "720/336",
+    "photo_2026-12-22_18-49-25_54.jpg": "720/336",
+    "photo_2026-12-22_18-50-15_116.jpg": "720/336",
     "photo_2026-12-22_17-18-04_21674.jpg": "1280/678",
 }
 # Optional: tab order (folder names). Folders not listed come after, alphabetically.
-ORDER = ["airplanes", "event and convention signage"]
+ORDER = ["event and convention signage", "windows", "wallpaper", "commercial vehicles", "airplanes", "billboards", "others"]
 # Optional: custom tab labels. Otherwise the folder name is title-cased ("and" -> "&").
-LABELS = {"airplanes": "Aircraft"}
+LABELS = {"airplanes": "Aircraft", "wallpaper": "Wall Graphics"}
 
 def label(folder):
     if folder in LABELS: return LABELS[folder]
